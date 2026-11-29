@@ -1,10 +1,10 @@
 # 💰 FinanceControl
 
-**Personal Finance Management System developed in C.**
+**Personal Finance Management System developed with Java, HTML, CSS and JavaScript.**
 
 FinanceControl is a personal finance management project designed to help users organize income, track expenses, monitor balances, and better understand their financial habits.
 
-The project aims to provide a clean, intuitive, and interactive system for personal financial management.
+The project aims to provide a clean, intuitive, and interactive dashboard for personal financial management, combining a Java backend with a modern web interface.
 
 ## 🎯 Project Goals
 
@@ -20,24 +20,29 @@ The project aims to provide a clean, intuitive, and interactive system for perso
 - [ ] Expense registration
 - [ ] Automatic balance calculation
 - [ ] Expense categorization
-- [ ] Financial reports
+- [ ] Interactive financial charts
 - [ ] Transaction history
 - [ ] Monthly financial summary
-- [ ] Data persistence using files
-- [ ] Interactive menu interface
+- [ ] Database integration
+- [ ] Responsive interface
+- [ ] Backend and frontend integration
 
 ## 🛠️ Technologies
 
 | Technology | Purpose |
 |---|---|
-| C | Main programming language |
-| Standard C Library | Core application functionality |
-| Structs | Data organization |
-| File Handling | Data persistence |
+| Java | Backend development |
+| Spring Boot | Backend framework and REST API |
+| HTML5 | Structure |
+| CSS3 | Styling and layout |
+| JavaScript | Frontend functionality |
+| Chart.js | Data visualization |
+| Maven | Dependency management |
+| MySQL | Database management |
 
 ## 📊 Dashboard
 
-The system will provide an overview of personal finances, including:
+The dashboard will provide an overview of personal finances, including:
 
 - Total income
 - Total expenses
@@ -50,50 +55,89 @@ The system will provide an overview of personal finances, including:
 ```text
 finance-control/
 │
-├── main.c
-├── finance.c
-├── finance.h
-├── transactions.c
-├── transactions.h
-├── data/
-│   └── transactions.txt
+├── backend/
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       │   └── com/financecontrol/
+│   │       │       ├── FinanceControlApplication.java
+│   │       │       │
+│   │       │       ├── controller/
+│   │       │       ├── service/
+│   │       │       ├── model/
+│   │       │       ├── repository/
+│   │       │       └── config/
+│   │       │
+│   │       └── resources/
+│   │           └── application.properties
+│   │
+│   └── pom.xml
 │
+├── frontend/
+│   ├── index.html
+│   │
+│   ├── pages/
+│   │   ├── transactions.html
+│   │   └── reports.html
+│   │
+│   ├── css/
+│   │   ├── style.css
+│   │   └── dashboard.css
+│   │
+│   ├── js/
+│   │   ├── main.js
+│   │   ├── transactions.js
+│   │   ├── dashboard.js
+│   │   └── api.js
+│   │
+│   └── assets/
+│       └── images/
+│
+├── docs/
+│
+├── .gitignore
 └── README.md
 ```
 
 ## ⚙️ How to Run
 
-1. Clone this repository:
+### 1. Clone this repository:
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/finance-control.git
 ```
 
-2. Open the project folder.
-
-3. Compile the project:
+### 2. Open the project folder:
 
 ```bash
-gcc main.c finance.c transactions.c -o finance-control
+cd finance-control
 ```
 
-4. Run the application:
+### 3. Run the backend:
 
-**Windows:**
+Navigate to the backend directory:
+
 ```bash
-finance-control.exe
+cd backend
 ```
 
-**Linux:**
+Start the Spring Boot application using Maven:
+
 ```bash
-./finance-control
+mvn spring-boot:run
 ```
+
+### 4. Run the frontend:
+
+Open the `frontend/index.html` file in your browser.
+
+*Note: Backend integration and database configuration will be required as development progresses.*
 
 ## 📌 Project Status
 
 `In Development`
 
-This project is being developed as part of my journey in Software Engineering, focusing on C programming, programming logic, data structures, file handling, and practical problem-solving.
+This project is being developed as part of my journey in Software Engineering, focusing on Java programming, backend development, frontend development, REST APIs, database management, and practical problem-solving.
 
 ## 👨‍💻 Author
 
