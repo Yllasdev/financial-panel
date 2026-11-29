@@ -1,10 +1,10 @@
 # 💰 FinanceControl
 
-**Personal Finance Management System developed with C, HTML and CSS.**
+**Personal Finance Management System developed in C.**
 
 FinanceControl is a personal finance management project designed to help users organize income, track expenses, monitor balances, and better understand their financial habits.
 
-The project aims to provide a clean, intuitive, and interactive dashboard for personal financial management.
+The project aims to provide a clean, intuitive, and interactive system for personal financial management.
 
 ## 🎯 Project Goals
 
@@ -20,25 +20,24 @@ The project aims to provide a clean, intuitive, and interactive dashboard for pe
 - [ ] Expense registration
 - [ ] Automatic balance calculation
 - [ ] Expense categorization
-- [ ] Interactive financial charts
+- [ ] Financial reports
 - [ ] Transaction history
 - [ ] Monthly financial summary
-- [ ] Data persistence with LocalStorage
-- [ ] Responsive interface
+- [ ] Data persistence using files
+- [ ] Interactive menu interface
 
 ## 🛠️ Technologies
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Structure |
-| CSS3 | Styling and layout |
-| JavaScript | Application logic |
-| Chart.js | Data visualization |
-| LocalStorage | Local data persistence |
+| C | Main programming language |
+| Standard C Library | Core application functionality |
+| Structs | Data organization |
+| File Handling | Data persistence |
 
 ## 📊 Dashboard
 
-The dashboard will provide an overview of personal finances, including:
+The system will provide an overview of personal finances, including:
 
 - Total income
 - Total expenses
@@ -51,13 +50,13 @@ The dashboard will provide an overview of personal finances, including:
 ```text
 finance-control/
 │
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-├── assets/
-│   └── images/
+├── main.c
+├── finance.c
+├── finance.h
+├── transactions.c
+├── transactions.h
+├── data/
+│   └── transactions.txt
 │
 └── README.md
 ```
@@ -71,13 +70,30 @@ git clone https://github.com/YOUR-USERNAME/finance-control.git
 ```
 
 2. Open the project folder.
-3. Open `index.html` in your browser.
+
+3. Compile the project:
+
+```bash
+gcc main.c finance.c transactions.c -o finance-control
+```
+
+4. Run the application:
+
+**Windows:**
+```bash
+finance-control.exe
+```
+
+**Linux:**
+```bash
+./finance-control
+```
 
 ## 📌 Project Status
 
-<code>In Development</code>
+`In Development`
 
-This project is being developed as part of my journey in Software Engineering, focusing on programming logic, front-end development, data visualization, and practical problem-solving.
+This project is being developed as part of my journey in Software Engineering, focusing on C programming, programming logic, data structures, file handling, and practical problem-solving.
 
 ## 👨‍💻 Author
 
@@ -85,8 +101,8 @@ This project is being developed as part of my journey in Software Engineering, f
 
 Software Engineering Student | Technology | Data Analysis | Development
 
-- GitHub: [Your GitHub Profile](https://github.com/)
-- LinkedIn: [Your LinkedIn Profile](https://www.linkedin.com/)
+- GitHub: [Your GitHub Profile](https://github.com/Yllasdev)
+- LinkedIn: [Your LinkedIn Profile](https://www.linkedin.com/in/Yllasdev)
 
 ---
 
