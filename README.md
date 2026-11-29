@@ -1,31 +1,68 @@
 # 💰 FinanceControl
 
-**Personal Finance Management System developed with Java, HTML, CSS and JavaScript.**
+**Smart Personal Finance Management System with ChatGPT Integration.**
 
-FinanceControl is a personal finance management project designed to help users organize income, track expenses, monitor balances, and better understand their financial habits.
+FinanceControl is a multi-user personal finance management platform designed to help people organize their financial lives through an AI-powered assistant integrated with ChatGPT and a dedicated web dashboard.
 
-The project aims to provide a clean, intuitive, and interactive dashboard for personal financial management, combining a Java backend with a modern web interface.
+Users can manage income, expenses, bills, payments, and financial information using natural language through ChatGPT or directly through the web application.
+
+The platform combines artificial intelligence, financial management, and software engineering to provide a simple, intelligent, and efficient financial experience.
 
 ## 🎯 Project Goals
 
-- Organize personal income and expenses.
-- Track monthly financial activity.
-- Visualize spending by category.
-- Monitor financial balance.
+- Simplify personal financial management.
+- Allow users to manage finances through ChatGPT.
+- Provide a dedicated web dashboard.
+- Organize income, expenses, and payments.
+- Monitor financial balances and monthly activity.
+- Automate financial calculations and reports.
+- Support multiple users with individual financial accounts.
 - Improve financial planning and organization.
 
 ## 🚀 Planned Features
 
+### Financial Management
+
 - [ ] Income registration
 - [ ] Expense registration
 - [ ] Automatic balance calculation
+- [ ] Bill registration
+- [ ] Paid and pending bills management
+- [ ] Recurring bills
+- [ ] Financial transfers
 - [ ] Expense categorization
-- [ ] Interactive financial charts
 - [ ] Transaction history
+
+### ChatGPT Integration
+
+- [ ] FinanceControl assistant inside ChatGPT
+- [ ] Natural language transaction registration
+- [ ] Income and expense identification
+- [ ] Bill payment registration
+- [ ] Financial balance consultation
+- [ ] Monthly financial reports
+- [ ] Pending bills consultation
+- [ ] MCP integration
+
+### Web Dashboard
+
+- [ ] User registration and authentication
+- [ ] Financial dashboard
+- [ ] Income and expense overview
+- [ ] Interactive financial charts
 - [ ] Monthly financial summary
-- [ ] Database integration
+- [ ] Transaction management
+- [ ] Bill management
 - [ ] Responsive interface
-- [ ] Backend and frontend integration
+
+### Security and Data Management
+
+- [ ] Multi-user architecture
+- [ ] Individual financial data isolation
+- [ ] Secure authentication
+- [ ] Data validation
+- [ ] Database persistence
+- [ ] Activity and transaction history
 
 ## 🛠️ Technologies
 
@@ -33,22 +70,74 @@ The project aims to provide a clean, intuitive, and interactive dashboard for pe
 |---|---|
 | Java | Backend development |
 | Spring Boot | Backend framework and REST API |
-| HTML5 | Structure |
+| TypeScript | MCP Server development |
+| MCP | ChatGPT integration |
+| HTML5 | Web structure |
 | CSS3 | Styling and layout |
 | JavaScript | Frontend functionality |
-| Chart.js | Data visualization |
-| Maven | Dependency management |
+| Chart.js | Financial data visualization |
 | MySQL | Database management |
+| Maven | Java dependency management |
+| Git & GitHub | Version control |
+
+## 🧠 System Architecture
+
+FinanceControl uses a centralized backend architecture with two access channels.
+
+### 1. ChatGPT Integration
+
+Users interact with the FinanceControl assistant using natural language.
+
+Examples:
+
+- "I received R$ 2,500 today."
+- "I paid my internet bill."
+- "How much did I spend this month?"
+- "Show my pending bills."
+
+The assistant interprets user requests and communicates with the FinanceControl backend through MCP tools.
+
+### 2. Web Application
+
+The web application provides a dedicated dashboard where users can:
+
+- Visualize financial information.
+- Register income and expenses.
+- Manage bills and payments.
+- Analyze financial charts.
+- Access transaction history.
+- Monitor monthly financial activity.
+
+### 3. Backend
+
+The Java backend handles:
+
+- Business logic.
+- Financial calculations.
+- User authentication and authorization.
+- Transaction processing.
+- Data validation.
+- Database communication.
+- API management.
+
+### 4. Database
+
+MySQL stores financial information, user accounts, transactions, categories, and bills.
+
+Each user has an individual financial environment, ensuring data isolation.
 
 ## 📊 Dashboard
 
-The dashboard will provide an overview of personal finances, including:
+The dashboard will provide a complete overview of personal finances, including:
 
 - Total income
 - Total expenses
 - Available balance
-- Spending distribution
+- Paid bills
+- Pending bills
 - Monthly financial overview
+- Spending distribution by category
+- Transaction history
 
 ## 📁 Project Structure
 
@@ -66,6 +155,8 @@ finance-control/
 │   │       │       ├── service/
 │   │       │       ├── model/
 │   │       │       ├── repository/
+│   │       │       ├── dto/
+│   │       │       ├── security/
 │   │       │       └── config/
 │   │       │
 │   │       └── resources/
@@ -73,11 +164,22 @@ finance-control/
 │   │
 │   └── pom.xml
 │
+├── mcp-server/
+│   ├── src/
+│   │   ├── index.ts
+│   │   ├── tools/
+│   │   ├── services/
+│   │   └── config/
+│   │
+│   ├── package.json
+│   └── tsconfig.json
+│
 ├── frontend/
 │   ├── index.html
 │   │
 │   ├── pages/
 │   │   ├── transactions.html
+│   │   ├── bills.html
 │   │   └── reports.html
 │   │
 │   ├── css/
@@ -86,14 +188,17 @@ finance-control/
 │   │
 │   ├── js/
 │   │   ├── main.js
-│   │   ├── transactions.js
 │   │   ├── dashboard.js
+│   │   ├── transactions.js
 │   │   └── api.js
 │   │
 │   └── assets/
 │       └── images/
 │
 ├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── BUSINESS_RULES.md
+│   └── ROADMAP.md
 │
 ├── .gitignore
 └── README.md
@@ -101,19 +206,19 @@ finance-control/
 
 ## ⚙️ How to Run
 
-### 1. Clone this repository:
+### 1. Clone this repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/finance-control.git
+git clone https://github.com/Yllasdev/finance-control.git
 ```
 
-### 2. Open the project folder:
+### 2. Open the project folder
 
 ```bash
 cd finance-control
 ```
 
-### 3. Run the backend:
+### 3. Run the Backend
 
 Navigate to the backend directory:
 
@@ -121,33 +226,69 @@ Navigate to the backend directory:
 cd backend
 ```
 
-Start the Spring Boot application using Maven:
+Start the Spring Boot application:
 
 ```bash
 mvn spring-boot:run
 ```
 
-### 4. Run the frontend:
+### 4. Run the MCP Server
 
-Open the `frontend/index.html` file in your browser.
+Navigate to the MCP Server directory:
 
-*Note: Backend integration and database configuration will be required as development progresses.*
+```bash
+cd mcp-server
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the MCP Server using the configured development script:
+
+```bash
+npm run dev
+```
+
+### 5. Run the Frontend
+
+Open the `frontend/index.html` file in your browser or configure a local development server.
+
+**Note:** Database configuration, authentication, API integration, and MCP connection are required before all features become operational.
+
+## 🔐 Security
+
+FinanceControl is designed with a multi-user architecture.
+
+Security principles include:
+
+- Individual user authentication.
+- User-specific financial records.
+- Protected API endpoints.
+- Input validation.
+- Secure communication.
+- Database access control.
+- Separation of user data.
 
 ## 📌 Project Status
 
 `In Development`
 
-This project is being developed as part of my journey in Software Engineering, focusing on Java programming, backend development, frontend development, REST APIs, database management, and practical problem-solving.
+FinanceControl is currently in the planning and initial development stage.
+
+This project is being developed as part of my Software Engineering journey, focusing on Java programming, backend development, frontend development, artificial intelligence integration, API architecture, database management, and practical problem-solving.
 
 ## 👨‍💻 Author
 
 **Nickolas Francis**
 
-Software Engineering Student | Technology | Data Analysis | Development
+Software Engineering Student | Software Development | Java | Technology | Data Analysis
 
-- GitHub: [Your GitHub Profile](https://github.com/Yllasdev)
-- LinkedIn: [Your LinkedIn Profile](https://www.linkedin.com/in/Yllasdev)
+- GitHub: [Yllasdev](https://github.com/Yllasdev)
+- LinkedIn: [Yllasdev](https://www.linkedin.com/in/Yllasdev)
 
 ---
 
-*Building solutions through code, continuous learning, and innovation.* 🚀
+*Building smarter financial solutions through technology, artificial intelligence, and innovation.* 🚀
