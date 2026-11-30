@@ -4,7 +4,7 @@
 
 FinanceControl is a multi-user personal finance management platform designed to help people organize their financial lives through an AI-powered assistant integrated with ChatGPT and a dedicated web dashboard.
 
-Users can manage income, expenses, bills, payments, and financial information using natural language through ChatGPT or directly through the web application.
+Users will be able to manage income, expenses, bills, payments, and financial information using natural language through ChatGPT or directly through the web application.
 
 The platform combines artificial intelligence, financial management, and software engineering to provide a simple, intelligent, and efficient financial experience.
 
@@ -61,7 +61,8 @@ The platform combines artificial intelligence, financial management, and softwar
 - [ ] Individual financial data isolation
 - [ ] Secure authentication
 - [ ] Data validation
-- [ ] Database persistence
+- [x] Initial database schema created and tested
+- [ ] Database integration with backend
 - [ ] Activity and transaction history
 
 ## 🛠️ Technologies
@@ -82,11 +83,11 @@ The platform combines artificial intelligence, financial management, and softwar
 
 ## 🧠 System Architecture
 
-FinanceControl uses a centralized backend architecture with two access channels.
+FinanceControl is planned around a centralized backend architecture with two access channels.
 
 ### 1. ChatGPT Integration
 
-Users interact with the FinanceControl assistant using natural language.
+Users will be able to interact with the FinanceControl assistant using natural language.
 
 Examples:
 
@@ -95,11 +96,11 @@ Examples:
 - "How much did I spend this month?"
 - "Show my pending bills."
 
-The assistant interprets user requests and communicates with the FinanceControl backend through MCP tools.
+The assistant will interpret user requests and communicate with the FinanceControl backend through MCP tools.
 
 ### 2. Web Application
 
-The web application provides a dedicated dashboard where users can:
+The web application will provide a dedicated dashboard where users can:
 
 - Visualize financial information.
 - Register income and expenses.
@@ -110,7 +111,7 @@ The web application provides a dedicated dashboard where users can:
 
 ### 3. Backend
 
-The Java backend handles:
+The Java backend will be responsible for:
 
 - Business logic.
 - Financial calculations.
@@ -122,9 +123,21 @@ The Java backend handles:
 
 ### 4. Database
 
-MySQL stores financial information, user accounts, transactions, categories, and bills.
+MySQL is used to store financial information, user accounts, transactions, categories, and bills.
 
-Each user has an individual financial environment, ensuring data isolation.
+The initial database schema has been created and successfully tested using MySQL Workbench.
+
+The database currently contains five tables:
+
+- `users` — Stores user information.
+- `categories` — Organizes income and expense categories.
+- `accounts` — Stores users' financial accounts.
+- `transactions` — Stores financial transactions.
+- `bills` — Manages bills and due dates.
+
+The schema includes primary keys, foreign keys, data types, and relationships between tables.
+
+**Current status:** The initial database structure is ready. Backend integration and application-level database operations are still under development.
 
 ## 📊 Dashboard
 
@@ -150,7 +163,6 @@ finance-control/
 │   │       ├── java/
 │   │       │   └── com/financecontrol/
 │   │       │       ├── FinanceControlApplication.java
-│   │       │       │
 │   │       │       ├── controller/
 │   │       │       ├── service/
 │   │       │       ├── model/
@@ -176,7 +188,6 @@ finance-control/
 │
 ├── frontend/
 │   ├── index.html
-│   │
 │   ├── pages/
 │   │   ├── transactions.html
 │   │   ├── bills.html
@@ -198,13 +209,17 @@ finance-control/
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── BUSINESS_RULES.md
+│   ├── DATABASE_SCHEMA.md
 │   └── ROADMAP.md
 │
+├── schema.sql
 ├── .gitignore
 └── README.md
 ```
 
-## ⚙️ How to Run
+*Note: This represents the planned project structure. Directories and files that have not yet been implemented will be created during development.*
+
+## ⚙️ Development Setup
 
 ### 1. Clone this repository
 
@@ -218,45 +233,29 @@ git clone https://github.com/Yllasdev/finance-control.git
 cd finance-control
 ```
 
-### 3. Run the Backend
+### 3. Database Setup
 
-Navigate to the backend directory:
+The initial MySQL database schema is available in the `schema.sql` file.
 
-```bash
-cd backend
-```
+You can execute the script using MySQL Workbench to create the database and its initial tables.
 
-Start the Spring Boot application:
+### 4. Backend Development
 
-```bash
-mvn spring-boot:run
-```
+The backend will be developed using Java and Spring Boot.
 
-### 4. Run the MCP Server
+Backend execution instructions will be added after the application and its dependencies are implemented.
 
-Navigate to the MCP Server directory:
+### 5. MCP Server Development
 
-```bash
-cd mcp-server
-```
+The MCP Server will be developed using TypeScript to connect ChatGPT with the FinanceControl backend.
 
-Install dependencies:
+Execution instructions will be added when the MCP implementation is ready.
 
-```bash
-npm install
-```
+### 6. Frontend Development
 
-Start the MCP Server using the configured development script:
+The frontend will use HTML, CSS, and JavaScript to provide the financial dashboard.
 
-```bash
-npm run dev
-```
-
-### 5. Run the Frontend
-
-Open the `frontend/index.html` file in your browser or configure a local development server.
-
-**Note:** Database configuration, authentication, API integration, and MCP connection are required before all features become operational.
+Instructions for running the web application will be added as development progresses.
 
 ## 🔐 Security
 
@@ -276,7 +275,23 @@ Security principles include:
 
 `In Development`
 
-FinanceControl is currently in the planning and initial development stage.
+### Completed
+
+- [x] Project concept and objectives defined.
+- [x] Initial system architecture documented.
+- [x] Initial business rules documented.
+- [x] MySQL database schema created.
+- [x] Five initial database tables created and tested.
+
+### Next Steps
+
+- [ ] Implement Java backend with Spring Boot.
+- [ ] Connect backend to MySQL.
+- [ ] Develop REST API endpoints.
+- [ ] Implement user authentication.
+- [ ] Develop the web dashboard.
+- [ ] Integrate ChatGPT through MCP.
+- [ ] Implement financial management features.
 
 This project is being developed as part of my Software Engineering journey, focusing on Java programming, backend development, frontend development, artificial intelligence integration, API architecture, database management, and practical problem-solving.
 
