@@ -2,22 +2,27 @@
 
 ## 1. Overview
 
-FinanceControl is a multi-user personal finance management platform that combines artificial intelligence, financial management, and web technologies.
+FinanceControl is a multi-user personal finance management platform designed to combine artificial intelligence, financial management, and web technologies.
 
-The platform provides two access channels:
+The platform is planned to provide two access channels:
 
-- **ChatGPT Integration:** Users manage their finances through natural language conversations.
-- **Web Dashboard:** Users access a dedicated web application to manage and visualize their financial information.
+- **ChatGPT Integration:** Users will be able to manage their finances through natural language conversations.
+- **Web Dashboard:** Users will be able to access a dedicated web application to manage and visualize their financial information.
 
-Both channels communicate with a centralized backend, ensuring consistent financial data and business rules.
+Both channels will communicate with a centralized backend, ensuring consistent financial data and business rules.
+
+**Current Implementation Status:**
+- MySQL database created and tested.
+- Initial database structure implemented with five tables.
+- Backend, frontend, and MCP integration are still under development.
 
 ## 2. System Architecture
 
-The system is divided into four main layers:
+The system is designed around four main layers.
 
 ### 2.1. Frontend Layer
 
-Technologies:
+Planned technologies:
 - HTML5
 - CSS3
 - JavaScript
@@ -31,9 +36,11 @@ Responsibilities:
 - Display financial charts.
 - Communicate with the backend API.
 
+**Status:** Planned.
+
 ### 2.2. ChatGPT Integration Layer
 
-Technologies:
+Planned technologies:
 - TypeScript
 - Model Context Protocol (MCP)
 
@@ -44,9 +51,11 @@ Responsibilities:
 - Communicate with the backend API.
 - Return structured results to the assistant.
 
+**Status:** Planned.
+
 ### 2.3. Backend Layer
 
-Technologies:
+Planned technologies:
 - Java
 - Spring Boot
 - Spring Data JPA
@@ -63,10 +72,21 @@ Responsibilities:
 - Provide REST API endpoints.
 - Communicate with the database.
 
+**Status:** Planned.
+
 ### 2.4. Database Layer
 
 Technology:
 - MySQL
+
+Initial database: `finance_tracker`
+
+Implemented tables:
+- `users`
+- `categories`
+- `accounts`
+- `transactions`
+- `bills`
 
 Responsibilities:
 - Store user accounts.
@@ -76,7 +96,11 @@ Responsibilities:
 - Store categories.
 - Maintain user-specific financial information.
 
+**Status:** Initial database structure created and tested in MySQL Workbench.
+
 ## 3. Communication Flow
+
+The following flows describe the planned system behavior.
 
 ### ChatGPT Flow
 
@@ -100,6 +124,8 @@ Responsibilities:
 6. The frontend displays the financial data.
 
 ## 4. System Architecture Diagram
+
+The diagram represents the planned architecture, not the current implementation.
 
 ```mermaid
 flowchart TD
@@ -127,7 +153,7 @@ flowchart TD
 
 ## 5. Backend Organization
 
-The backend follows a layered architecture.
+Planned backend structure:
 
 ```text
 backend/
@@ -157,6 +183,8 @@ Responsibilities:
 
 ## 6. MCP Server Organization
 
+Planned MCP Server structure:
+
 ```text
 mcp-server/
 └── src/
@@ -166,21 +194,21 @@ mcp-server/
     └── index.ts
 ```
 
-The MCP Server exposes tools such as:
+The MCP Server is expected to expose tools such as:
 
-- register_income
-- register_expense
-- register_bill_payment
-- list_pending_bills
-- get_balance
-- get_monthly_report
-- create_recurring_bill
+- `register_income`
+- `register_expense`
+- `register_bill_payment`
+- `list_pending_bills`
+- `get_balance`
+- `get_monthly_report`
+- `create_recurring_bill`
 
-The MCP Server does not implement financial business rules independently. It communicates with the Java backend.
+The MCP Server will not implement financial business rules independently. It will communicate with the Java backend.
 
 ## 7. Multi-User Architecture
 
-FinanceControl supports multiple users.
+FinanceControl is designed to support multiple users.
 
 Each financial record must be associated with an authenticated user.
 
@@ -196,7 +224,9 @@ Security requirements:
 
 The system must prevent users from accessing financial information belonging to other accounts.
 
-ChatGPT integration will use an appropriate OAuth authorization and account-linking flow.
+ChatGPT integration is planned to use an appropriate OAuth authorization and account-linking flow.
+
+**Implementation status:** Security and multi-user authorization requirements have not yet been implemented.
 
 ## 8. Main Financial Modules
 
@@ -213,6 +243,8 @@ ChatGPT integration will use an appropriate OAuth authorization and account-link
 | Reports | Financial summaries |
 | Dashboard | Financial visualization |
 
+These modules represent the planned functional scope of the platform.
+
 ## 9. Development Principles
 
 - Separation of responsibilities.
@@ -227,6 +259,19 @@ ChatGPT integration will use an appropriate OAuth authorization and account-link
 ## 10. Project Status
 
 **Status:** Architecture Planning
+
+**Implemented:**
+- Initial MySQL database created.
+- Five database tables implemented.
+- Database structure tested in MySQL Workbench.
+
+**Planned:**
+- Backend development with Java and Spring Boot.
+- REST API implementation.
+- Frontend development.
+- ChatGPT integration using MCP.
+- Authentication and authorization.
+- Automated testing.
 
 This document defines the initial technical architecture of FinanceControl.
 
