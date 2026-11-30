@@ -6,7 +6,7 @@ FinanceControl is a multi-user personal finance management platform integrated w
 
 The project combines a web dashboard, a Java backend, a MySQL database, and an MCP Server to provide intelligent financial management.
 
-This roadmap defines the development stages, priorities, and expected deliverables.
+This roadmap defines the development stages, priorities, and expected deliverables throughout the project.
 
 ## 2. Development Phases
 
@@ -17,18 +17,21 @@ This roadmap defines the development stages, priorities, and expected deliverabl
 - [x] Define project objectives.
 - [x] Define system architecture.
 - [x] Define financial business rules.
-- [ ] Complete development roadmap.
-- [ ] Define initial database model.
+- [x] Complete development roadmap.
+- [x] Define initial database model.
 - [ ] Define API specifications.
 - [ ] Create initial interface wireframes in Figma.
 
-**Expected result:** Complete technical and functional planning.
+**Completed milestone:** Initial MySQL database schema created and successfully tested using MySQL Workbench. Five tables have been created: `users`, `categories`, `accounts`, `transactions`, and `bills`.
+
+**Expected result:** Complete technical and functional planning before backend implementation.
 
 ### Phase 2 — Backend Foundation
 
 **Status:** Planned
 
 Technologies:
+
 - Java
 - Spring Boot
 - Maven
@@ -71,6 +74,7 @@ Tasks:
 **Status:** Planned
 
 Technologies:
+
 - HTML5
 - CSS3
 - JavaScript
@@ -96,6 +100,7 @@ Tasks:
 **Status:** Planned
 
 Technologies:
+
 - TypeScript
 - Model Context Protocol (MCP)
 - ChatGPT Apps SDK
@@ -209,7 +214,21 @@ A feature is considered complete when:
 
 ## 7. Project Status
 
-**Current Stage:** Planning and Documentation
+**Current Stage:** Phase 1 — Planning and Documentation
+
+**Completed Milestones:**
+
+- Project objectives defined.
+- System architecture documented.
+- Financial business rules documented.
+- Development roadmap established.
+- Initial MySQL database schema created and tested.
+
+**Next Milestones:**
+
+- Define API specifications.
+- Create initial interface wireframes in Figma.
+- Start Java backend development with Spring Boot.
 
 **Development Approach:** Incremental development with version control and continuous testing.
 
