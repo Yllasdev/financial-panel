@@ -32,6 +32,10 @@ The platform combines artificial intelligence, financial management, and softwar
 - [ ] Financial transfers
 - [ ] Expense categorization
 - [ ] Transaction history
+- [ ] Credit card management
+- [ ] Credit card invoice management
+- [ ] Invoice transaction tracking
+- [ ] Invoice payment management
 
 ### ChatGPT Integration
 
@@ -42,6 +46,7 @@ The platform combines artificial intelligence, financial management, and softwar
 - [ ] Financial balance consultation
 - [ ] Monthly financial reports
 - [ ] Pending bills consultation
+- [ ] Credit card invoice consultation
 - [ ] MCP integration
 
 ### Web Dashboard
@@ -53,24 +58,30 @@ The platform combines artificial intelligence, financial management, and softwar
 - [ ] Monthly financial summary
 - [ ] Transaction management
 - [ ] Bill management
+- [ ] Credit card invoice management
 - [ ] Responsive interface
 
 ### Security and Data Management
 
 - [ ] Multi-user architecture
-- [ ] Individual financial data isolation
-- [ ] Secure authentication
-- [ ] Data validation
 - [x] Initial database schema created and tested
+- [x] User-specific financial data relationships implemented
+- [x] Database foreign key constraints configured
+- [ ] Backend authentication and authorization
+- [ ] Secure authentication with JWT
 - [ ] Database integration with backend
+- [ ] Application-level data validation
 - [ ] Activity and transaction history
 
 ## 🛠️ Technologies
 
 | Technology | Purpose |
 |---|---|
-| Java | Backend development |
+| Java 21 | Backend development |
 | Spring Boot | Backend framework and REST API |
+| Spring Security | Authentication and authorization |
+| Spring Data JPA | Database persistence |
+| Maven | Java dependency management |
 | TypeScript | MCP Server development |
 | MCP | ChatGPT integration |
 | HTML5 | Web structure |
@@ -78,12 +89,11 @@ The platform combines artificial intelligence, financial management, and softwar
 | JavaScript | Frontend functionality |
 | Chart.js | Financial data visualization |
 | MySQL | Database management |
-| Maven | Java dependency management |
 | Git & GitHub | Version control |
 
 ## 🧠 System Architecture
 
-FinanceControl is planned around a centralized backend architecture with two access channels.
+FinanceControl is planned around a centralized backend architecture with two main access channels.
 
 ### 1. ChatGPT Integration
 
@@ -95,8 +105,11 @@ Examples:
 - "I paid my internet bill."
 - "How much did I spend this month?"
 - "Show my pending bills."
+- "How much is my credit card invoice?"
 
 The assistant will interpret user requests and communicate with the FinanceControl backend through MCP tools.
+
+The MCP server will act as an integration layer between ChatGPT and the FinanceControl REST API.
 
 ### 2. Web Application
 
@@ -105,6 +118,7 @@ The web application will provide a dedicated dashboard where users can:
 - Visualize financial information.
 - Register income and expenses.
 - Manage bills and payments.
+- Manage credit card invoices.
 - Analyze financial charts.
 - Access transaction history.
 - Monitor monthly financial activity.
@@ -120,37 +134,56 @@ The Java backend will be responsible for:
 - Data validation.
 - Database communication.
 - API management.
+- Financial data isolation.
+- Integration with the MCP server.
 
 ### 4. Database
 
-MySQL is used to store financial information, user accounts, transactions, categories, and bills.
+MySQL is used to store user information and financial records.
 
-The initial database schema has been created and successfully tested using MySQL Workbench.
+The initial database schema has been created and tested using MySQL Workbench. It has also been extended with additional structures and relationships to support credit card invoices and stronger user data isolation.
 
-The database currently contains five tables:
+The current database contains **seven tables**:
 
-- `users` — Stores user information.
-- `categories` — Organizes income and expense categories.
-- `accounts` — Stores users' financial accounts.
-- `transactions` — Stores financial transactions.
-- `bills` — Manages bills and due dates.
+| Table | Purpose |
+|---|---|
+| `users` | Stores user information and authentication data. |
+| `accounts` | Stores users' financial accounts, including account types. |
+| `categories` | Organizes income and expense categories. |
+| `transactions` | Stores income and expense transactions. |
+| `bills` | Manages regular bills and due dates. |
+| `invoices` | Stores credit card billing periods and invoice information. |
+| `invoice_transactions` | Associates financial transactions with credit card invoices. |
 
-The schema includes primary keys, foreign keys, data types, and relationships between tables.
+The database includes:
 
-**Current status:** The initial database structure is ready. Backend integration and application-level database operations are still under development.
+- Primary keys and foreign keys.
+- Relationships between financial records.
+- Composite foreign keys to enforce user ownership.
+- Unique constraints to prevent duplicate invoice-transaction associations.
+- Data types and constraints for financial information.
+
+**Data isolation:** Transactions, bills, accounts, categories, and invoices are structured to maintain relationships with their respective users. Composite foreign keys help prevent records belonging to different users from being associated.
+
+**Current limitations:** Some business rules still require backend validation. The database does not yet contain dedicated payment tables for bills and credit card invoices. Credit card configuration fields, such as credit limits and billing cycle days, also require additional database development.
+
+**Current status:** The seven-table database structure has been created and tested. Backend integration and application-level database operations are still under development.
 
 ## 📊 Dashboard
 
 The dashboard will provide a complete overview of personal finances, including:
 
-- Total income
-- Total expenses
-- Available balance
-- Paid bills
-- Pending bills
-- Monthly financial overview
-- Spending distribution by category
-- Transaction history
+- Total income.
+- Total expenses.
+- Available balance.
+- Paid bills.
+- Pending bills.
+- Credit card invoices.
+- Monthly financial overview.
+- Spending distribution by category.
+- Transaction history.
+
+Financial balances and reports will be calculated using transaction and account data from the database.
 
 ## 📁 Project Structure
 
@@ -235,25 +268,41 @@ cd finance-control
 
 ### 3. Database Setup
 
-The initial MySQL database schema is available in the `schema.sql` file.
+FinanceControl uses MySQL as its relational database management system.
 
-You can execute the script using MySQL Workbench to create the database and its initial tables.
+The database schema is maintained in the project's SQL scripts.
+
+The current database structure contains seven tables and includes relationships and constraints for financial data integrity.
+
+**Important:** If you already have an existing `finance_tracker` database, do not execute an outdated initial schema script over it. Use the appropriate migration scripts to update an existing database without recreating or overwriting its tables.
 
 ### 4. Backend Development
 
-The backend will be developed using Java and Spring Boot.
+The backend will be developed using Java 21 and Spring Boot.
+
+Planned backend components include:
+
+- Spring Web for REST API development.
+- Spring Data JPA for database persistence.
+- Spring Security for authentication and authorization.
+- Maven for dependency management.
+- JWT for token-based authentication.
 
 Backend execution instructions will be added after the application and its dependencies are implemented.
 
 ### 5. MCP Server Development
 
-The MCP Server will be developed using TypeScript to connect ChatGPT with the FinanceControl backend.
+The MCP Server will be developed using TypeScript.
+
+It will connect ChatGPT with the FinanceControl backend through the REST API, allowing users to interact with their financial information using natural language.
 
 Execution instructions will be added when the MCP implementation is ready.
 
 ### 6. Frontend Development
 
 The frontend will use HTML, CSS, and JavaScript to provide the financial dashboard.
+
+Chart.js will be used to visualize financial data and monthly activity.
 
 Instructions for running the web application will be added as development progresses.
 
@@ -270,6 +319,12 @@ Security principles include:
 - Secure communication.
 - Database access control.
 - Separation of user data.
+- Backend authorization.
+- Secure password storage.
+
+The database already includes ownership relationships and composite foreign key constraints to help prevent cross-user financial data associations.
+
+Authentication, authorization, and API-level security will be implemented during backend development.
 
 ## 📌 Project Status
 
@@ -280,18 +335,27 @@ Security principles include:
 - [x] Project concept and objectives defined.
 - [x] Initial system architecture documented.
 - [x] Initial business rules documented.
-- [x] MySQL database schema created.
-- [x] Five initial database tables created and tested.
+- [x] MySQL database created.
+- [x] Seven database tables created and tested.
+- [x] Financial account and category relationships implemented.
+- [x] Transaction and bill ownership constraints implemented.
+- [x] Credit card invoice structure created.
+- [x] Invoice-transaction association structure created.
+- [x] Database relationships and foreign keys verified.
 
 ### Next Steps
 
-- [ ] Implement Java backend with Spring Boot.
-- [ ] Connect backend to MySQL.
+- [ ] Create the Java Spring Boot backend.
+- [ ] Configure MySQL database connectivity.
+- [ ] Implement JPA entities and repositories.
 - [ ] Develop REST API endpoints.
-- [ ] Implement user authentication.
+- [ ] Implement user registration and authentication.
+- [ ] Configure JWT security.
+- [ ] Implement financial business rules and validations.
 - [ ] Develop the web dashboard.
+- [ ] Implement bill and invoice payment persistence.
 - [ ] Integrate ChatGPT through MCP.
-- [ ] Implement financial management features.
+- [ ] Implement financial reports and balance calculations.
 
 This project is being developed as part of my Software Engineering journey, focusing on Java programming, backend development, frontend development, artificial intelligence integration, API architecture, database management, and practical problem-solving.
 
